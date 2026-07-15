@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राष्ट्रीय अभिलेखागार · National Archives of India — Scholar Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFE6D0;
+  --paper-deep:#E6DABE;
+  --card:#F6EFDD;
+  --ink:#2B2015;
+  --ink-soft:#5C4F3D;
+  --indigo:#1F3252;
+  --indigo-deep:#16243C;
+  --redtape:#A5342A;
+  --redtape-dark:#7E2118;
+  --brass:#96752B;
+  --line:#C9B98F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(150,117,43,.07), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(31,50,82,.06), transparent 50%);
+  color:var(--ink);
+  font-family:'Spectral',serif;
+  font-size:17px;
+  line-height:1.6;
+  min-height:100vh;
+}
+.mono{font-family:'IBM Plex Mono',monospace}
+.hindi{font-family:'Tiro Devanagari Hindi',serif}
+
+/* ============ HEADER ============ */
+header{
+  background:var(--indigo-deep);
+  background-image:linear-gradient(180deg, #1A2B47 0%, #16243C 100%);
+  color:#EFE6D0;
+  border-bottom:6px solid var(--redtape);
+  position:relative;
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:34px 28px 30px;
+  display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+}
+.seal{
+  width:96px;height:96px;flex-shrink:0;border-radius:50%;
+  border:2px solid var(--brass);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  background:radial-gradient(circle, rgba(150,117,43,.18), transparent 70%);
+}
+.seal::before{
+  content:'';position:absolute;inset:6px;border-radius:50%;
+  border:1px dashed rgba(150,117,43,.7);
+}
+.seal-inner{
+  text-align:center;font-family:'Tiro Devanagari Hindi',serif;
+  font-size:13px;line-height:1.35;color:#D8BE7C;letter-spacing:.5px;
+}
+.seal-inner .chakra{font-size:22px;display:block;color:#EFE6D0}
+.masthead h1{
+  font-weight:600;font-size:clamp(26px,3.6vw,40px);letter-spacing:.5px;line-height:1.12;
+}
+.masthead .hindi-title{
+  font-family:'Tiro Devanagari Hindi',serif;color:#D8BE7C;
+  font-size:clamp(15px,2vw,19px);margin-bottom:4px;
+}
+.masthead .tag{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2.5px;
+  text-transform:uppercase;color:#9FB0CC;margin-top:8px;
+}
+.est{
+  margin-left:auto;text-align:right;font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;color:#8FA0BE;line-height:1.7;
+}
+.est b{color:#D8BE7C;font-weight:600}
+
+/* ============ FILTER BAR (scrolling top-down menus) ============ */
+.filterbar{
+  background:var(--paper-deep);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:60;
+  box-shadow:0 2px 8px rgba(43,32,21,.08);
+}
+.filterbar-inner{
+  max-width:1180px;margin:0 auto;padding:10px 28px;
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+}
+.filterbar .flabel{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ink-soft);margin-right:4px;
+}
+.dropdown{position:relative}
+.dropdown > button{
+  font-family:'Spectral',serif;font-size:15px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);
+  padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
+  border-radius:2px;transition:border-color .15s, background .15s;
+}
+.dropdown > button:hover, .dropdown.open > button{border-color:var(--redtape);background:#FBF6E9}
+.dropdown > button .caret{font-size:10px;color:var(--redtape);transition:transform .2s}
+.dropdown.open > button .caret{transform:rotate(180deg)}
+.dropdown .count{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;
+  background:var(--redtape);border-radius:10px;padding:0 7px;min-width:20px;text-align:center;
+}
+.menu{
+  position:absolute;top:calc(100% + 6px);left:0;min-width:330px;max-height:0;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-top:3px solid var(--redtape);
+  box-shadow:0 14px 34px rgba(43,32,21,.22);border-radius:2px;
+  transition:max-height .35s ease;z-index:70;
+}
+.dropdown.open .menu{max-height:420px;overflow-y:auto}
+.menu-head{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink-soft);padding:12px 16px 8px;border-bottom:1px dashed var(--line);
+}
+.menu label{
+  display:flex;gap:11px;align-items:flex-start;padding:9px 16px;font-size:15.5px;cursor:pointer;
+  transition:background .12s;
+}
+.menu label:hover{background:rgba(165,52,42,.07)}
+.menu input[type=checkbox]{
+  appearance:none;width:16px;height:16px;border:1.5px solid var(--ink-soft);border-radius:2px;
+  margin-top:5px;flex-shrink:0;cursor:pointer;position:relative;background:#fff;
+}
+.menu input[type=checkbox]:checked{background:var(--redtape);border-color:var(--redtape)}
+.menu input[type=checkbox]:checked::after{
+  content:'✓';color:#fff;font-size:11px;position:absolute;top:-1px;left:2.5px;font-family:'IBM Plex Mono',monospace;
+}
+.filternote{
+  margin-left:auto;font-size:13px;font-style:italic;color:var(--ink-soft);
+}
+
+/* ============ HERO ============ */
+.hero{
+  max-width:1180px;margin:0 auto;padding:56px 28px 8px;
+}
+.hero .eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--redtape);margin-bottom:14px;
+}
+.hero h2{
+  font-size:clamp(30px,4.4vw,52px);font-weight:500;line-height:1.15;max-width:850px;
+}
+.hero h2 em{font-style:italic;color:var(--indigo)}
+.hero p.lede{
+  max-width:720px;margin-top:18px;font-size:18.5px;color:var(--ink-soft);
+}
+.hero .rule{
+  margin-top:34px;height:1px;background:linear-gradient(90deg,var(--redtape),var(--line) 40%,transparent);
+}
+
+/* ============ SECTIONS & CARDS ============ */
+.section{max-width:1180px;margin:0 auto;padding:44px 28px 10px}
+.section-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+.section-head h3{font-size:26px;font-weight:600}
+.section-head .hn{font-family:'Tiro Devanagari Hindi',serif;color:var(--brass);font-size:17px}
+.section-head .series{
+  margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;
+  color:var(--ink-soft);text-transform:uppercase;
+}
+.section p.sub{color:var(--ink-soft);max-width:760px;margin-bottom:26px;font-size:16px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-bottom:20px;
+}
+.fcard{
+  background:var(--card);border:1px solid var(--line);border-radius:2px;
+  padding:24px 24px 20px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+  display:flex;flex-direction:column;gap:10px;
+}
+.fcard::after{ /* red cotton tape — the literal origin of "red tape" in Indian files */
+  content:'';position:absolute;top:-32px;right:-58px;width:150px;height:26px;
+  background:var(--redtape);transform:rotate(45deg);
+  box-shadow:0 1px 0 rgba(0,0,0,.15) inset;
+  transition:top .18s, right .18s;
+}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(43,32,21,.16);border-color:var(--redtape)}
+.fcard:hover::after{top:-26px;right:-52px}
+.fcard .fref{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1.6px;color:var(--brass);
+  text-transform:uppercase;
+}
+.fcard h4{font-size:20.5px;font-weight:600;line-height:1.25;padding-right:26px}
+.fcard p{font-size:15px;color:var(--ink-soft);line-height:1.55}
+.fcard .go{
+  margin-top:auto;padding-top:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+  color:var(--redtape);letter-spacing:1.5px;text-transform:uppercase;
+}
+.fcard .go::after{content:' →';transition:margin-left .15s}
+.fcard:hover .go::after{margin-left:5px}
+
+/* ============ DETAIL VIEW ============ */
+#detail{display:none;max-width:1180px;margin:0 auto;padding:44px 28px 60px}
+#detail.active{display:block}
+.back{
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--indigo);background:none;border:1px solid var(--indigo);padding:9px 18px;cursor:pointer;
+  border-radius:2px;transition:background .15s,color .15s;
+}
+.back:hover{background:var(--indigo);color:var(--paper)}
+.detail-head{margin-top:30px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.detail-head .stamp{
+  width:74px;height:74px;border-radius:50%;border:2px solid var(--redtape);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:var(--redtape);
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-align:center;line-height:1.3;
+  letter-spacing:1px;text-transform:uppercase;transform:rotate(-8deg);
+  background:radial-gradient(circle, rgba(165,52,42,.08), transparent 70%);
+}
+.detail-head h2{font-size:clamp(28px,4vw,42px);font-weight:600;line-height:1.15}
+.detail-head .dref{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.detail-body{margin-top:26px;display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
+@media(max-width:880px){.detail-body{grid-template-columns:1fr}}
+.about{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--indigo);
+  padding:26px 28px;border-radius:2px;
+}
+.about h5{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:12px;
+}
+.about p{margin-bottom:14px;font-size:16.5px}
+.about ul{margin:0 0 14px 20px}
+.about li{margin-bottom:7px;font-size:16px}
+.about .forwhom{
+  margin-top:6px;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:14.5px;font-style:italic;color:var(--ink-soft);
+}
+/* artifact card */
+.artifact{
+  background:linear-gradient(160deg,#F9F2DF, #EFE3C4);
+  border:1px solid var(--brass);border-radius:2px;padding:24px;cursor:pointer;position:relative;
+  box-shadow:3px 3px 0 var(--paper-deep), 6px 6px 0 rgba(150,117,43,.25);
+  transition:transform .18s, box-shadow .18s;
+}
+.artifact:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--paper-deep), 10px 10px 0 rgba(150,117,43,.3)}
+.artifact .alabel{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--redtape);margin-bottom:10px;display:flex;justify-content:space-between;
+}
+.artifact h6{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:8px}
+.artifact .meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-bottom:12px}
+.artifact p{font-size:14.5px;color:var(--ink-soft)}
+.artifact .open{
+  margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--indigo);
+}
+.artifact .corner{
+  position:absolute;top:0;right:0;width:0;height:0;
+  border-top:26px solid var(--redtape);border-left:26px solid transparent;
+}
+
+/* ============ MODAL ============ */
+.overlay{
+  position:fixed;inset:0;background:rgba(22,26,36,.62);display:none;
+  align-items:center;justify-content:center;z-index:100;padding:24px;
+}
+.overlay.active{display:flex}
+.modal{
+  background:var(--card);max-width:640px;width:100%;max-height:82vh;overflow-y:auto;
+  border-radius:3px;border-top:6px solid var(--redtape);padding:34px 36px;position:relative;
+  box-shadow:0 30px 70px rgba(0,0,0,.4);
+}
+.modal .close{
+  position:absolute;top:14px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;
+  color:var(--ink-soft);line-height:1;
+}
+.modal .close:hover{color:var(--redtape)}
+.modal .mref{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--brass);text-transform:uppercase}
+.modal h3{font-size:26px;margin:8px 0 4px;font-weight:600}
+.modal .mmeta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-bottom:18px}
+.modal .facsimile{
+  background:#FBF5E4;border:1px solid var(--line);padding:22px 24px;margin-bottom:18px;
+  font-style:italic;font-size:16px;line-height:1.75;position:relative;
+  box-shadow:inset 0 0 40px rgba(150,117,43,.08);
+}
+.facsimile::before{content:'❝';position:absolute;top:6px;left:10px;font-size:26px;color:var(--brass);opacity:.5;font-style:normal}
+.modal .mdesc{font-size:15.5px;color:var(--ink-soft);margin-bottom:16px}
+.modal .mtags{display:flex;gap:8px;flex-wrap:wrap}
+.modal .mtags span{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;
+  background:var(--indigo);color:var(--paper);padding:4px 10px;border-radius:2px;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  margin-top:70px;background:var(--indigo-deep);color:#9FB0CC;border-top:6px solid var(--redtape);
+}
+.foot-inner{max-width:1180px;margin:0 auto;padding:36px 28px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.foot-inner .hindi{color:#D8BE7C;font-size:15px}
+.foot-inner .mono{font-size:11px;letter-spacing:1.5px;margin-left:auto}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+button:focus-visible, .fcard:focus-visible, .artifact:focus-visible{outline:3px solid var(--redtape);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="seal" aria-hidden="true">
+      <div class="seal-inner"><span class="chakra">☸</span>राष्ट्रीय<br>अभिलेखागार</div>
+    </div>
+    <div class="masthead">
+      <div class="hindi-title hindi">राष्ट्रीय अभिलेखागार — सत्यमेव जयते</div>
+      <h1>National Archives of India</h1>
+      <div class="tag">Research Scholar Portal · Janpath, New Delhi</div>
+    </div>
+    <div class="est">RECORD ROOM EST. <b>1891</b><br>CALCUTTA → NEW DELHI 1911<br>HOLDINGS: <b>34 CR. PAGES</b></div>
+  </div>
+</header>
+
+<!-- ============ SCROLLING TOP-DOWN FILTER MENUS ============ -->
+<div class="filterbar">
+  <div class="filterbar-inner">
+    <span class="flabel">Refine —</span>
+    <div class="dropdown" id="dd-skill">
+      <button onclick="toggleDD('dd-skill')">Thinking Skill <span class="count" data-count>0</span><span class="caret">▲</span></button>
+      <div class="menu">
+        <div class="menu-head">Select one or many</div>
+        <label><input type="checkbox">Chronological Thinking</label>
+        <label><input type="checkbox">Historical Comprehension</label>
+        <label><input type="checkbox">Historical Analysis &amp; Interpretation</label>
+        <label><input type="checkbox">Historical Research Capabilities</label>
+        <label><input type="checkbox">Historical Issues-Analysis &amp; Decision-Making</label>
+      </div>
+    </div>
+    <div class="dropdown" id="dd-activity">
+      <button onclick="toggleDD('dd-activity')">Activity Type <span class="count" data-count>0</span><span class="caret">▲</span></button>
+      <div class="menu">
+        <div class="menu-head">Select one or many</div>
+        <label><input type="checkbox">Analyzing Documents</label>
+        <label><input type="checkbox">Compare and Contrast</label>
+        <label><input type="checkbox">Discussion Topic</label>
+        <label><input type="checkbox">Finding a Sequence</label>
+        <label><input type="checkbox">Interpreting Data</label>
+        <label><input type="checkbox">Making Connections</label>
+        <label><input type="checkbox">Mapping History</label>
+        <label><input type="checkbox">Seeing the Big Picture</label>
+        <label><input type="checkbox">Spotlight</label>
+        <label><input type="checkbox">Weighing the Evidence</label>
+        <label><input type="checkbox">White Out/Black Out</label>
+        <label><input type="checkbox">Zoom/Crop</label>
+      </div>
+    </div>
+    <div class="dropdown" id="dd-era">
+      <button onclick="toggleDD('dd-era')">Historical Eras <span class="count" data-count>0</span><span class="caret">▲</span></button>
+      <div class="menu">
+        <div class="menu-head">Select one or many · Indian chronology</div>
+        <label><input type="checkbox">Ancient &amp; Classical India (to 1200 CE)</label>
+        <label><input type="checkbox">Sultanate &amp; Mughal Era (1206–1757)</label>
+        <label><input type="checkbox">Company Rule (1757–1858)</label>
+        <label><input type="checkbox">British Crown Raj (1858–1919)</label>
+        <label><input type="checkbox">The Freedom Struggle (1919–1947)</label>
+        <label><input type="checkbox">Partition &amp; Integration (1946–1950)</label>
+        <label><input type="checkbox">The Republic: Nation Building (1950–1975)</label>
+        <label><input type="checkbox">Contemporary India (1975 to the present)</label>
+        <label><input type="checkbox">Across Historical Eras</label>
+        <label><input type="checkbox">Across Eras: Civics &amp; the Constitution</label>
+      </div>
+    </div>
+    <div class="dropdown" id="dd-grade">
+      <button onclick="toggleDD('dd-grade')">Grade Level <span class="count" data-count>0</span><span class="caret">▲</span></button>
+      <div class="menu">
+        <div class="menu-head">Select one or many</div>
+        <label><input type="checkbox">Lower Elementary</label>
+        <label><input type="checkbox">Upper Elementary</label>
+        <label><input type="checkbox">Middle School</label>
+        <label><input type="checkbox">High School</label>
+        <label><input type="checkbox">College/University</label>
+        <label><input type="checkbox">Research Scholar / Doctoral</label>
+      </div>
+    </div>
+    <span class="filternote" id="filternote">No filters applied</span>
+  </div>
+</div>
+
+<!-- ============ HOME VIEW ============ -->
+<main id="home">
+  <div class="hero">
+    <div class="eyebrow">दस्तावेज़ · Dastāvez — the record is the witness</div>
+    <h2>Thirty-four crore pages of the Indian record, now readable, <em>askable</em>, and teachable.</h2>
+    <p class="lede">A unified workspace for research scholars: AI-assisted reading and discussion of archival records, alongside classroom tools built on primary sources — from Mughal farmāns to the files of the freedom movement.</p>
+    <div class="rule"></div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h3>Research Intelligence</h3><span class="hn hindi">शोध उपकरण</span>
+      <span class="series">Series A · Scholar Tools</span>
+    </div>
+    <p class="sub">Tools modelled on modern research platforms, adapted to the archive: search, read, annotate, summarise, and reproduce findings from primary records.</p>
+    <div class="grid" id="grid-research"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h3>Learning &amp; Education</h3><span class="hn hindi">शिक्षा एवं नागरिकता</span>
+      <span class="series">Series B · Education Division</span>
+    </div>
+    <p class="sub">Programmes for educators, students, and citizens — document-based teaching, virtual visits, civic literacy, and the milestone records of the Indian republic.</p>
+    <div class="grid" id="grid-education"></div>
+  </section>
+</main>
+
+<!-- ============ DETAIL VIEW ============ -->
+<section id="detail">
+  <button class="back" onclick="goHome()">← Back to all features</button>
+  <div class="detail-head">
+    <div class="stamp" id="d-stamp">NAI<br>VERIFIED</div>
+    <div>
+      <div class="dref" id="d-ref"></div>
+      <h2 id="d-title"></h2>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="about">
+      <h5>What this feature is</h5>
+      <div id="d-desc"></div>
+      <div class="forwhom" id="d-whom"></div>
+    </div>
+    <div class="artifact" id="d-artifact" tabindex="0" role="button" aria-label="Open related artifact">
+      <div class="corner"></div>
+      <div class="alabel"><span>Related Artifact</span><span>Click to open</span></div>
+      <h6 id="a-title"></h6>
+      <div class="meta" id="a-meta"></div>
+      <p id="a-desc"></p>
+      <div class="open">Open record →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTIFACT MODAL ============ -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="mref" id="m-ref"></div>
+    <h3 id="m-title"></h3>
+    <div class="mmeta" id="m-meta"></div>
+    <div class="facsimile" id="m-fac"></div>
+    <p class="mdesc" id="m-desc"></p>
+    <div class="mtags" id="m-tags"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <span class="hindi">राष्ट्रीय अभिलेखागार, जनपथ, नई दिल्ली — ११०००१</span>
+    <span>National Archives of India · Scholar Portal (concept demonstration)</span>
+    <span class="mono">SERIES A/B · RECORD OF 2026</span>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA ================= */
+const FEATURES = {
+  /* ---------- Series A : alphaXiv-derived research tools ---------- */
+  smartsearch:{
+    series:'research', ref:'A·01 / Smart Search', title:'Smart Search & AI Ask',
+    card:'Ask a question in plain language — Hindi, English or seven other Indian languages — and get answers grounded in the actual holdings, with file references.',
+    desc:`<p>Instead of keyword-hunting through catalogue registers, scholars pose a question — <em>"What did district officers report about the 1899 famine in the Deccan?"</em> — and the system retrieves and reads relevant files, answering with exact file numbers, page references and paragraph citations so every claim can be verified against the original record.</p><ul><li>Intent-driven ("smart") search alongside classic catalogue search</li><li>Multilingual: query in 9 languages, including Hindi, Urdu, Bengali, Tamil</li><li>Every answer carries a verifiable citation back to the file</li></ul>`,
+    whom:'For scholars beginning a new enquiry who need to locate the right record series fast.',
+    artifact:{title:'Famine Commission Report, Bombay Presidency', ref:'HOME DEPT · FILE 214/1900', meta:'1900 · Company/Crown records · 412 folios',
+      desc:'District-level correspondence and relief statistics compiled after the 1899–1900 famine.',
+      fac:'The Collector of Ahmednagar reports that relief works on the Godāvari canal now employ eleven thousand persons, and requests sanction for two further camps before the monsoon breaks…',
+      long:'A typical target of a smart search: dense administrative files whose answers are buried across hundreds of folios. AI Ask surfaces the relevant paragraph and cites folio 118.',
+      tags:['Crown Raj','Famine','Bombay Presidency']}
+  },
+  reader:{
+    series:'research', ref:'A·02 / Reader', title:'Side-by-Side Document Reader',
+    card:'View the original scanned record alongside its transcript, translation, and the scholarly conversation about it — one screen, no switching.',
+    desc:`<p>The reader places the high-resolution facsimile on the left and a synchronised pane on the right that can show the transcription, an English or Hindi translation, or the live discussion thread. Zoom into a Mughal seal or a marginal note without losing your place in the transcript.</p><ul><li>Deep zoom on originals — seals, marginalia, endorsements</li><li>Synchronised transcript & translation panes</li><li>Import any record by catalogue number, upload, or browser extension</li></ul>`,
+    whom:'For close-reading scholars working with manuscripts, farmāns and early-modern hands.',
+    artifact:{title:'Farmān of Emperor Aurangzeb to the English Company', ref:'ORIENTAL RECORDS · FARMĀN 87', meta:'1667 · Persian, shikasta hand · silk-bound',
+      desc:'An imperial order regulating the Company\'s trading privileges at Surat, bearing the emperor\'s seal.',
+      fac:'By order of the exalted court: the factors of the English Company at the port of Surat shall pay duty at the customary rate of two per cent, and none shall molest them on the road…',
+      long:'In the reader, the Persian original sits beside its transliteration and English translation, with the seal enlargeable to full screen.',
+      tags:['Mughal Era','Persian Records','Trade']}
+  },
+  annotations:{
+    series:'research', ref:'A·03 / Annotations', title:'Line-by-Line Annotation & Discussion',
+    card:'Comment on a specific line of a record, publicly or privately. Original custodian-historians and fellow scholars can reply in place.',
+    desc:`<p>Every record becomes a seminar. Select any line or region of a document and attach a public comment or a private research note. Threads sync in real time, so a palaeographer in Chennai and an economic historian in Delhi can argue over the same marginal note as they read it.</p><ul><li>Public discussion threads pinned to exact lines and regions</li><li>Private annotations for your own research notebook</li><li>Real-time synchronisation; archivists and depositing families can respond</li></ul>`,
+    whom:'For collaborative projects, reading groups, and disputes over difficult hands.',
+    artifact:{title:'Quit India Resolution — AICC working papers', ref:'PRIVATE PAPERS · AICC F.No. G-24/1942', meta:'August 1942 · typescript with manuscript corrections',
+      desc:'Draft resolution papers of the All India Congress Committee, Bombay session, with handwritten emendations.',
+      fac:'…the Committee resolves that the immediate ending of British rule in India is an urgent necessity, both for the sake of India and for the success of the cause of freedom everywhere…',
+      long:'Scholars have pinned 240+ annotations to the manuscript corrections alone, debating which hand made which change.',
+      tags:['Freedom Struggle','1942','AICC Papers']}
+  },
+  summaries:{
+    series:'research', ref:'A·04 / Overviews', title:'AI Overviews (Record Blogs)',
+    card:'A plain-language, blog-style synopsis of any file or record series — read the gist in three minutes before committing hours to the folios.',
+    desc:`<p>For every catalogued file, the system generates an accessible overview: what the record is, who created it, what it contains, and why it matters — written like a well-informed blog post rather than a catalogue entry. Scholars use it to triage: read the overview, then decide whether the file deserves a full reading.</p><ul><li>Three-minute synopses of files, series and private-paper collections</li><li>Follow-up Q&A grounded strictly in the record's content</li><li>Choose among nine frontier AI models for analysis</li></ul>`,
+    whom:'For triaging large series — decide in minutes which of forty files to actually read.',
+    artifact:{title:'Instrument of Accession — State of Jammu & Kashmir', ref:'MINISTRY OF STATES · IoA/1947/JK', meta:'26 October 1947 · signed original, 3 pages',
+      desc:'The signed instrument by which the princely state acceded to the Dominion of India.',
+      fac:'I, Shriman Inder Mahinder Rajrajeshwar Maharajadhiraj Shri Hari Singhji, Ruler of Jammu and Kashmir State, do hereby execute this my Instrument of Accession…',
+      long:'The AI overview situates this single document within the 560+ accession instruments in the Ministry of States record group.',
+      tags:['Partition & Integration','1947','Princely States']}
+  },
+  explore:{
+    series:'research', ref:'A·05 / Explore', title:'Personalised Explore Feed',
+    card:'A trending feed of newly digitised records, hot discussions, and recommended files — tuned to your fields, followed scholars and institutions.',
+    desc:`<p>The Explore page surfaces what the scholarly community is reading right now: newly digitised accessions, records gathering discussion, and hot topics. Personalise it by field (economic history, epigraphy, partition studies…), by institution, and by the scholars you follow. Filter by time window — the past 30 or 60 days.</p><ul><li>Hot topics & recommended topics, refreshed daily</li><li>Follow scholars, institutions and record groups</li><li>Filter by field, sub-field, institution and time period</li></ul>`,
+    whom:'For staying current — the answer to "what has been digitised since I last visited?"',
+    artifact:{title:'Newly digitised: Survey of India map sheets, Grand Trunk Road', ref:'CARTOGRAPHIC · SoI/GTR/1852–58', meta:'1850s · 34 sheets, hand-coloured',
+      desc:'Route surveys of the Grand Trunk Road between Calcutta and Delhi, trending this week in the Explore feed.',
+      fac:'Sheet XIV — Allahabad to Fatehpur: serais marked in red, encamping grounds in green; the new metalled surface shown by double lines…',
+      long:'Trending after a discussion thread connected these sheets to railway alignment files of 1855.',
+      tags:['Company Rule','Cartography','Trending']}
+  },
+  collections:{
+    series:'research', ref:'A·06 / Collections', title:'Bookmarks & Research Collections',
+    card:'Save any record into named folders — build a private working archive for each chapter, paper, or thesis you are writing.',
+    desc:`<p>One click bookmarks a record; folders organise bookmarks into projects — <em>"Ch. 3 — Salt Satyagraha"</em>, <em>"Grain prices 1860–1900"</em>. Collections can be kept private, shared with a supervisor, or published as a curated reading list for your students.</p><ul><li>Unlimited named folders per scholar</li><li>Shareable, citable collection links</li><li>Export citation lists in standard formats</li></ul>`,
+    whom:'For doctoral scholars managing hundreds of records across thesis chapters.',
+    artifact:{title:'Collection: "Dandi, 1930 — press & police files"', ref:'SCHOLAR COLLECTION · 42 RECORDS', meta:'Curated set · Home Dept Political files + press clippings',
+      desc:'A sample shared collection tracing the Salt March through police intelligence reports and newspaper coverage.',
+      fac:'Weekly report, District Magistrate, Kaira: the marchers passed through Nadiād on the 15th; crowds estimated at ten thousand; no untoward incident, but salt laws openly discussed at every halt…',
+      long:'Shared collections like this one can be forked and extended by other scholars.',
+      tags:['Freedom Struggle','1930','Curated Set']}
+  },
+  landscape:{
+    series:'research', ref:'A·07 / State of the Field', title:'State of the Field — Research Indices',
+    card:'Dashboards tracking research activity across the archive: which record groups, eras and questions are most studied — the archive\'s answer to benchmarks.',
+    desc:`<p>Modelled on "state of the art" benchmark pages, this section quantifies scholarship itself: citation counts per record group, most-annotated files, coverage gaps (heavily held but rarely consulted series), and leaderboards of the most-reproduced findings. Categories span economic, political, social and epigraphic research.</p><ul><li>Indices across 200+ record groups and research domains</li><li>Coverage-gap maps: rich holdings that no one has studied</li><li>Most-discussed and most-cited records, by era and field</li></ul>`,
+    whom:'For choosing a research problem — find the under-studied series before someone else does.',
+    artifact:{title:'Index card: Railway Board proceedings, 1905–1925', ref:'INDEX · RG-RAIL/05-25', meta:'11,300 files · consultation rate: 0.4% — a coverage gap',
+      desc:'A flagged under-studied series: vast holdings on railway labour and famine-time freight policy, barely consulted.',
+      fac:'Coverage report: of 11,300 files in this group, only 47 have ever been requisitioned. Highest-potential themes flagged: workshop labour strikes (1919–22), third-class fare policy…',
+      long:'The State of the Field dashboard flags such gaps automatically, ranked by scholarly potential.',
+      tags:['Crown Raj','Research Index','Coverage Gap']}
+  },
+  autoresearch:{
+    series:'research', ref:'A·08 / Autoresearch', title:'Autoresearch — Reproduce a Finding',
+    card:'Point an AI research agent at a published claim and it re-traces the argument through the cited records, checking each citation against the originals.',
+    desc:`<p>Adapted from "replicate" agents on modern research platforms: give the agent a published article's citations, and it locates each cited file in the holdings, extracts the cited passages, and reports whether the record supports the claim — a verification layer for archival scholarship.</p><ul><li>Automatic citation-to-folio verification</li><li>Side reports on context the citation omitted</li><li>Runs against digitised holdings; flags files needing physical requisition</li></ul>`,
+    whom:'For peer reviewers, supervisors, and scholars building on contested claims.',
+    artifact:{title:'Verification run: land-revenue figures, Punjab 1890s', ref:'AUTORESEARCH · RUN #1204', meta:'Checked 61 citations · 58 verified · 3 flagged',
+      desc:'A sample agent report verifying a monograph\'s revenue statistics against original settlement reports.',
+      fac:'Citation 44 (Settlement Report, Jullundur, 1892, p. 210): figure quoted as 4.2 lakh; record reads 4.2 lakh for the tehsil, not the district. Flagged: scope mismatch.',
+      long:'Each flag links straight into the reader at the exact folio, so the scholar can judge for themselves.',
+      tags:['Verification','Crown Raj','Revenue Records']}
+  },
+  extension:{
+    series:'research', ref:'A·09 / Everywhere', title:'Browser Extension & Scholar API',
+    card:'Reading a record reference anywhere on the web? One click opens it in the portal. An open API (MCP) lets your own tools query the archive.',
+    desc:`<p>The extension recognises NAI catalogue numbers, Abhilekh-Patal links and citations in journal articles, opening the record in the reader with one click. The scholar API exposes search, retrieval and annotation programmatically, so research groups can wire the archive into their own pipelines.</p><ul><li>One-click open from any webpage or PDF citation</li><li>Open API / MCP server for programmatic access</li><li>Works with citation managers and note-taking tools</li></ul>`,
+    whom:'For digital humanists and research groups building their own tooling.',
+    artifact:{title:'API sample: query for "indigo cultivation, Bihar, 1860s"', ref:'API · GET /records?q=indigo+bihar', meta:'Returns 312 records · JSON with folio-level citations',
+      desc:'A live-style API response listing Bengal Government files on the indigo disturbances.',
+      fac:'{ "results": 312, "top": "Judicial Proceedings, Bengal, July 1860 — Report on the state of the indigo districts of Nadia and Jessore…" }',
+      long:'The same query works from the extension, the portal search bar, or your own scripts.',
+      tags:['API','Company Rule','Indigo']}
+  },
+
+  /* ---------- Series B : NARA-derived education features ---------- */
+  docsteach:{
+    series:'education', ref:'B·01 / DocsTeach India', title:'DocsTeach India',
+    card:'The free online tool for educators: access thousands of primary sources from the Indian record and build engaging, document-based history activities.',
+    desc:`<p> DocsTeach: teachers search thousands of digitised primary sources — letters, photographs, proclamations, maps, films — and assemble them into interactive classroom activities using ready-made activity tools, or borrow and adapt activities built by other educators across India.</p><ul><li>Thousands of classroom-ready primary sources, all eras</li><li>Twelve activity-creation tools (see the Activity Type menu above)</li><li>Classroom codes so students complete activities on any device</li></ul>`,
+    whom:'For history and civics educators from primary school to university.',
+    artifact:{title:'Activity: "Whose Salt Is It?" — a Weighing-the-Evidence exercise', ref:'DOCSTEACH · ACT/1930/SALT', meta:'Built from 8 records · Middle & High School',
+      desc:'Students weigh police reports against nationalist press accounts of the Dandi March and argue their own verdict.',
+      fac:'Document 3 of 8 — Bombay Chronicle clipping, April 1930, placed against Document 4 — District Magistrate\'s weekly report, same week. Students drag each onto the evidence scale…',
+      long:'A sample of the kind of activity teachers assemble in minutes from the source library.',
+      tags:['Education','Freedom Struggle','Activity']}
+  },
+  distance:{
+    series:'education', ref:'B·02 / Distance Learning', title:'Distance Learning Programmes',
+    card:'Free virtual programmes that bring the archives to any classroom — students and educators "visit" the strong rooms without travelling to Delhi.',
+    desc:`<p>Live, interactive video programmes led by archives educators: virtual tours of the record rooms, show-and-tell sessions with original documents under camera, and structured document-analysis workshops. Free for any school or college in India, with regional-language sessions available.</p><ul><li>Live virtual visits to the NAI building and conservation lab</li><li>Document show-and-tell with education specialists</li><li>Free professional-development webinars for teachers, archived on demand</li></ul>`,
+    whom:'For schools far from Delhi — the archive comes to the classroom.',
+    artifact:{title:'Virtual session: "Inside the Oriental Records Room"', ref:'DL · SESSION 2026/114', meta:'45 min live · camera on original farmāns · Q&A',
+      desc:'A sample distance-learning session where students watch a conservator unroll and read an 18th-century scroll.',
+      fac:'Session plan: 10 min — how a farmān is stored and why silk degrades; 20 min — reading the seal and invocation together; 15 min — student questions from six schools joined live.',
+      long:'Sessions run in Hindi and English, with recordings available afterwards.',
+      tags:['Education','Virtual Visit','Mughal Era']}
+  },
+  civics:{
+    series:'education', ref:'B·03 / Civics for All', title:'Civics for All of India',
+    card:'The archives\' civic-literacy initiative: programmes and resources on the Constitution and citizenship for every learner, wherever they are.',
+    desc:`<p> India Civics for All initiative: thought-provoking programmes and resources that build civic literacy and engagement using the founding records of the republic — the Constituent Assembly debates, the Constitution, and the milestone Acts — regardless of a learner's proximity to an archives facility.</p><ul><li>Programmes anchored in the Constituent Assembly's own records</li><li>Age-banded resources from lower elementary to university</li><li>Delivered in person, virtually, and through partner institutions</li></ul>`,
+    whom:'For every citizen-learner — civic literacy through the republic\'s own papers.',
+    artifact:{title:'Constituent Assembly Debates — final reading, 26 Nov 1949', ref:'CAD · VOL XI · 26.11.1949', meta:'Official report · the day the Constitution was adopted',
+      desc:'The record of the Assembly\'s final session, centrepiece of the civic-literacy curriculum.',
+      fac:'The Honourable President: The question is that the Constitution, as settled by the Assembly, be passed. The motion was adopted. (Prolonged cheers.)',
+      long:'Students trace how a single clause travelled from draft to adoption across the debate volumes.',
+      tags:['Civics','Constitution','1949']}
+  },
+  teaching:{
+    series:'education', ref:'B·04 / Document Analysis', title:'Teaching With Documents',
+    card:'Teach students to think through primary sources — with downloadable analysis worksheets for photographs, maps, posters, films, and sound recordings.',
+    desc:`<p>Document analysis is the first step in working with primary sources: extracting information in context to make informed judgements. This section provides structured analysis worksheets for every media type in the holdings — written documents, photographs, artifacts, posters, maps, cartoons, films and sound recordings — in versions for novice and advanced learners.</p><ul><li>Worksheets per media type, downloadable and printable</li><li>Novice and advanced versions, plus regional-language editions</li><li>Model lessons showing each worksheet in classroom use</li></ul>`,
+    whom:'For teachers building historical-thinking routines into any subject.',
+    artifact:{title:'Worksheet in action: analysing a 1947 refugee-camp photograph', ref:'ANALYSIS · PHOTO/PUN/1947-88', meta:'Photograph analysis sheet · secondary level',
+      desc:'A sample completed photograph-analysis worksheet on a Partition-era relief camp image.',
+      fac:'Observe: What people and objects do you see? — tents in rows, bundled possessions, a water cart. Reflect: What was happening beyond the frame? Question: What would you ask the photographer?',
+      long:'The observe–reflect–question routine mirrors the worksheet families used at the US National Archives.',
+      tags:['Education','Partition','Photograph']}
+  },
+  milestones:{
+    series:'education', ref:'B·05 / Milestone Documents', title:'Milestone Documents of India',
+    card:'The pivotal, most-sought records of Indian history and government — each with historical context, transcript, images and teaching resources.',
+    desc:`<p>A curated set of the records that changed the course of the subcontinent — from the Treaty of Allahabad to the Constitution of India — presented on an interactive timeline. Each milestone page carries historical background, a full transcript, high-resolution images, and a link to related teaching activities on DocsTeach India.</p><ul><li>Interactive timeline spanning Company Rule to the Republic</li><li>Context, transcript and imagery for every milestone</li><li>Direct links from each milestone to classroom activities</li></ul>`,
+    whom:'For everyone — the essential documents, explained and sourced.',
+    artifact:{title:'The Constitution of India — calligraphed original', ref:'MILESTONE · CONST/1950', meta:'Adopted 26 Nov 1949 · in force 26 Jan 1950 · illuminated by Nandalal Bose\'s team',
+      desc:'The hand-calligraphed, artist-illuminated original — the most consulted milestone in the collection.',
+      fac:'WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN DEMOCRATIC REPUBLIC…',
+      long:'Its milestone page links the Preamble\'s drafting history across four Constituent Assembly files.',
+      tags:['Milestone','Republic','1950']}
+  }
+};
+
+/* ================= RENDER CARDS ================= */
+function renderGrids(){
+  const gr = document.getElementById('grid-research');
+  const ge = document.getElementById('grid-education');
+  Object.entries(FEATURES).forEach(([key,f])=>{
+    const el = document.createElement('div');
+    el.className='fcard'; el.tabIndex=0; el.setAttribute('role','button');
+    el.innerHTML = `<div class="fref">${f.ref}</div><h4>${f.title}</h4><p>${f.card}</p><div class="go">Open feature</div>`;
+    el.onclick = ()=>openFeature(key);
+    el.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openFeature(key);} };
+    (f.series==='research'?gr:ge).appendChild(el);
+  });
+}
+
+/* ================= NAVIGATION ================= */
+let current=null;
+function openFeature(key){
+  current=key; const f=FEATURES[key];
+  document.getElementById('d-ref').textContent = f.ref;
+  document.getElementById('d-title').textContent = f.title;
+  document.getElementById('d-desc').innerHTML = f.desc;
+  document.getElementById('d-whom').textContent = f.whom;
+  document.getElementById('a-title').textContent = f.artifact.title;
+  document.getElementById('a-meta').textContent = f.artifact.ref + ' · ' + f.artifact.meta;
+  document.getElementById('a-desc').textContent = f.artifact.desc;
+  document.getElementById('home').style.display='none';
+  document.getElementById('detail').classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function goHome(){
+  document.getElementById('detail').classList.remove('active');
+  document.getElementById('home').style.display='block';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.getElementById('d-artifact').onclick = openModal;
+document.getElementById('d-artifact').onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal();} };
+
+/* ================= MODAL ================= */
+function openModal(){
+  const a = FEATURES[current].artifact;
+  document.getElementById('m-ref').textContent = a.ref;
+  document.getElementById('m-title').textContent = a.title;
+  document.getElementById('m-meta').textContent = a.meta;
+  document.getElementById('m-fac').textContent = a.fac;
+  document.getElementById('m-desc').textContent = a.long;
+  document.getElementById('m-tags').innerHTML = a.tags.map(t=>`<span>${t}</span>`).join('');
+  document.getElementById('overlay').classList.add('active');
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('active'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ================= FILTER DROPDOWNS ================= */
+function toggleDD(id){
+  document.querySelectorAll('.dropdown').forEach(d=>{ if(d.id!==id) d.classList.remove('open'); });
+  document.getElementById(id).classList.toggle('open');
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.dropdown')) document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open'));
+});
+document.querySelectorAll('.menu input[type=checkbox]').forEach(cb=>{
+  cb.addEventListener('change', ()=>{
+    document.querySelectorAll('.dropdown').forEach(dd=>{
+      const n = dd.querySelectorAll('input:checked').length;
+      dd.querySelector('[data-count]').textContent = n;
+      dd.querySelector('[data-count]').style.display = n? 'inline-block':'none';
+    });
+    const total = document.querySelectorAll('.menu input:checked').length;
+    document.getElementById('filternote').textContent = total? `${total} filter${total>1?'s':''} applied` : 'No filters applied';
+  });
+});
+document.querySelectorAll('[data-count]').forEach(c=>c.style.display='none');
+
+renderGrids();
+</script>
+</body>
+</html>
+
